@@ -191,3 +191,23 @@ example-addon/ Addon templates
 ## License
 
 LGPL-3.0-or-later.
+
+## 💖 Support the Project
+
+Want to support development? You can donate using a **credit/debit card** (converted automatically to USDC digital dollars) or send crypto directly:
+
+### Option 1: Pay with Card (Visa / Mastercard / Apple Pay)
+1. Open **[Mt Pelerin](https://mtpelerin.com)** or **[Ramp Network](https://ramp.network)**
+2. Select **USDC** on the **Base** (or **Polygon**) network and enter your donation amount
+3. Paste my wallet address when asked where to send it:
+```text
+0x5d0609d0f3A86f34b2578E6BFa3A078e7c4b2354
+```
+
+### Option 2: Direct Crypto Transfer
+Send **USDC (Base, Polygon, or Ethereum)** directly to:
+```text
+0x5d0609d0f3A86f34b2578E6BFa3A078e7c4b2354
+```
+
+
