@@ -1,0 +1,10 @@
+{
+  "id": "example_java",
+  "name": "Example Java Module",
+  "description": "A working external Java module with a setting and HUD overlay.",
+  "author": "EasyClient",
+  "version": "1.0.0",
+  "category": "UTILITY",
+  "type": "java",
+  "entrypoint": "example.addon.ExampleModule"
+}

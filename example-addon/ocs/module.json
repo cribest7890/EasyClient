@@ -1,0 +1,9 @@
+{
+  "id": "example_ocs",
+  "name": "Example OCS Module",
+  "description": "A working OCS addon that greets players and shows a HUD message.",
+  "author": "EasyClient",
+  "version": "1.0.0",
+  "category": "UTILITY",
+  "type": "ocs"
+}

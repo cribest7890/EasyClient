@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EasyClient player documentation: installation, HUD controls, profiles, capes, and troubleshooting.">
+  <title>Player docs — EasyClient</title>
+  <link rel="icon" href="easyclient.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast"><a class="brand" href="index.html"><img src="easyclient.svg" alt="" width="36" height="36">EasyClient</a><nav aria-label="Main"><a href="index.html">Home</a><a href="docs.html" aria-current="page">Docs</a></nav></header>
+  <main class="wrap manual" id="main">
+    <header class="manual-title"><p class="label"><span class="dot"></span>Minecraft Java · 26.3</p><h1>Player docs</h1><p class="lead">From installing the JAR to sharing your HUD setup with a friend.</p></header>
+    <aside><nav class="contents" aria-label="On this page"><strong>On this page</strong><a href="#start">Install &amp; open</a><a href="#hud">HUD controls</a><a href="#profiles">Save &amp; share profiles</a><a href="#capes">Choose a cape</a><a href="#help">Troubleshooting</a></nav></aside>
+    <div class="chapters">
+      <section id="start"><h2>Install &amp; open</h2><ol><li>In your launcher, select a Minecraft Java 26.3 instance with Fabric or NeoForge. Open that instance’s game folder.</li><li>Place the EasyClient universal JAR inside its <code>mods</code> folder. The same JAR works with either loader.</li><li>Launch the instance, enter a world and press <kbd>Right Shift</kbd>. The EasyClient menu is where you enable modules and open the editors.</li></ol><p class="aside-note">Looking for the JAR? The <a href="index.html#title">homepage download button</a> currently opens Modrinth search while the public listing is pending.</p></section>
+      <section id="hud"><h2>HUD controls</h2><p>Enable the HUD module you want to see, then open <strong>HUD Editor</strong>. Only enabled HUD modules appear on the canvas.</p><dl class="controls"><div><dt>Move</dt><dd>Drag the element to its new position.</dd></div><div><dt>Resize</dt><dd>Point at the element and scroll.</dd></div><div><dt>Align</dt><dd>Turn <strong>Snap</strong> on to line elements up, or off for free placement.</dd></div><div><dt>Finish</dt><dd>Select <strong>Done</strong> to leave the editor.</dd></div></dl></section>
+      <section id="profiles"><h2>Save &amp; share profiles</h2><p>A profile lets you return to a setup without rebuilding it. Open <strong>Profiles</strong> and check the <strong>Active</strong> name before making changes.</p><h3>Try a new layout</h3><p>Select the profile you want to keep, choose <strong>Duplicate</strong>, then select the copy and choose <strong>Switch</strong>. Experiment on the copy. To go back, select the original and choose <strong>Switch</strong> again.</p><h3>Send a setup to a friend</h3><p>Use <strong>Copy JSON</strong> in Profiles and send the copied text. Your friend copies the whole JSON text and uses <strong>Paste JSON</strong> in their Profiles screen.</p></section>
+      <section id="capes"><h2>Choose a cape</h2><p>Open <strong>Right Shift → Capes</strong>. For the blocky EC design choose <code>easyclient</code> (64 × 32). For the stitched version choose <code>easyclient_hd</code> (2048 × 1024). <a href="easyclient-capes.png">Compare both textures side by side.</a></p></section>
+      <section id="help"><h2>Troubleshooting</h2><details open><summary>Right Shift doesn’t open the menu</summary><p>Try it after entering a world. If nothing opens, check the launcher’s selected instance, Minecraft version and loader. The JAR belongs in that instance’s <code>mods</code> folder; putting it in a different instance won’t load it here.</p></details><details><summary>The HUD Editor is empty</summary><p>Return to the module menu, enable a HUD module and reopen the editor. An enabled module that doesn’t draw a HUD element won’t appear there.</p></details><details><summary>I switched profiles but see my old layout</summary><p>Open Profiles and read the <strong>Active</strong> name. Selecting an entry and switching to it are separate actions: choose the entry, then press <strong>Switch</strong>.</p></details></section>
+    </div>
+  </main>
+  <footer class="colophon"><div class="wrap colophon-inner"><a class="brand" href="#top">EasyClient ↑</a><p class="credit"><strong>by cribest7890</strong><span>, not affiliated or partnered with mojang or microsoft</span></p></div></footer>
+</body></html>

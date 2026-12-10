@@ -1,0 +1,83 @@
+base {
+    archivesName = "${rootProject.archives_base_name}-fabric"
+}
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+loom {
+    accessWidenerPath = project(":common").loom.accessWidenerPath
+}
+
+configurations {
+    common
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    compileOnly "maven.modrinth:modmenu:${rootProject.modmenu_version}"
+    api "dev.architectury:architectury-fabric:${rootProject.architectury_api_version}"
+
+    include("dev.architectury:architectury-fabric:${rootProject.architectury_api_version}") { transitive = false }
+
+    if (rootProject.bundle_client_mods.toBoolean()) {
+        include("net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}") { transitive = false }
+        // Immutable Modrinth file IDs disambiguate releases with identical version strings.
+        ['appleskin':'PHjDtQay', 'chat-heads':'9O2ZSOkh', 'cloth-config':'x10ElkQ0',
+         'c2me-fabric':'uJXIGMNg', 'continuity':'Jt2sCWTQ', 'entity-model-features':'GVxY2L5M',
+         'entitytexturefeatures':'vkh5x5qi', 'fabric-language-kotlin':'5gm6MHc3',
+         'modernfix-mvus':'ZZxMH54x', 'rei':'rKsAE6bX', 'yacl':'GAdyZJj9'].each { slug, pin ->
+            def dep = "maven.modrinth:${slug}:${pin}"
+            runtimeOnly(dep) { transitive = false }
+            include(dep) { transitive = false }
+        }
+    }
+
+    if (rootProject.bundle_optimizations.toBoolean()) {
+        implementation "maven.modrinth:sodium:${rootProject.sodium_version}-fabric"
+        implementation "maven.modrinth:lithium:${rootProject.lithium_version}-fabric"
+        implementation "maven.modrinth:modmenu:${rootProject.modmenu_version}"
+        implementation "maven.modrinth:ferrite-core:${rootProject.ferritecore_version}-fabric"
+
+        include("maven.modrinth:sodium:${rootProject.sodium_version}-fabric") { transitive = false }
+        include("maven.modrinth:lithium:${rootProject.lithium_version}-fabric") { transitive = false }
+        include("maven.modrinth:modmenu:${rootProject.modmenu_version}") { transitive = false }
+        include("maven.modrinth:ferrite-core:${rootProject.ferritecore_version}-fabric") { transitive = false }
+    }
+
+    common(project(path: ":common")) { transitive = false }
+}
+
+processResources {
+    inputs.property "version", project.version
+    from(project(":common").sourceSets.main.resources) {
+        exclude "architectury.common.json"
+    }
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+jar {
+    manifest {
+        attributes("Implementation-Version": project.version)
+    }
+    from(project(":common").sourceSets.main.output)
+    exclude "architectury.common.json"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    zip64 = true
+}
+
+sourcesJar {
+    afterEvaluate {
+        def commonSources = project(":common").sourcesJar
+        dependsOn commonSources
+        from(commonSources.archiveFile.map { zipTree(it) })
+    }
+}

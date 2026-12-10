@@ -1,0 +1,33 @@
+base {
+    archivesName = "${rootProject.archives_base_name}-common"
+}
+
+architectury {
+    common(rootProject.enabled_platforms.split(","))
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/easyclient.accesswidener")
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    api "dev.architectury:architectury:${rootProject.architectury_api_version}"
+}
+
+tasks.matching { it.name.startsWith("transformProduction") }.configureEach {
+    enabled = false
+}
+
+sourceSets {
+    ocsCheck {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+tasks.register('checkOcs', JavaExec) {
+    dependsOn ocsCheckClasses
+    classpath = sourceSets.ocsCheck.runtimeClasspath
+    mainClass = 'io.cribest7890.easyclient.ocs.OcsChecks'
+}
+check.dependsOn checkOcs

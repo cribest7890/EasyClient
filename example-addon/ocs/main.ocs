@@ -1,0 +1,8 @@
+# Greets a player when they say hello in chat.
+on chat if chat_contains "hello" then message "Hello from the EasyClient example addon!"
+
+# Shows a short HUD message when the player presses the H key (GLFW key 72).
+on key if key_down 72 then display_hud_text "Example addon key pressed"
+
+# Warns when health drops below five hearts.
+on tick if health < 10 then display_hud_text "Low health!"

@@ -1,0 +1,84 @@
+plugins {
+    id "architectury-plugin" version "3.5.169"
+    id "dev.architectury.loom-no-remap" version "1.17.494" apply false
+    id "io.github.pacifistmc.forgix" version "2.0.0"
+}
+
+architectury {
+    minecraft = rootProject.minecraft_version
+}
+
+allprojects {
+    apply plugin: "java"
+    apply plugin: "architectury-plugin"
+
+    configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == "dev.architectury" && details.requested.name == "architectury-transformer") {
+                details.useVersion "5.2.92"
+            }
+        }
+    }
+
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+
+    base {
+        archivesName = rootProject.archives_base_name
+    }
+
+    repositories {
+        maven { name = "Architectury"; url = "https://maven.architectury.dev/" }
+        maven { name = "Fabric"; url = "https://maven.fabricmc.net/" }
+        maven { name = "NeoForged"; url = "https://maven.neoforged.net/releases/" }
+        maven {
+            name = "Modrinth"
+            url = "https://api.modrinth.com/maven"
+            content { includeGroup "maven.modrinth" }
+        }
+        mavenCentral()
+    }
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(rootProject.java_version as int)
+        }
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = "UTF-8"
+        options.release = rootProject.java_version as int
+    }
+
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = "UTF-8"
+    }
+}
+
+subprojects {
+    apply plugin: "dev.architectury.loom-no-remap"
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    }
+}
+
+forgix {
+    archiveBaseName = "EasyClient"
+    archiveVersion = "26.3"
+    archiveClassifier = "universal"
+    destinationDirectory = layout.projectDirectory.dir("build/forgix")
+    autoRun = true
+
+    fabric {
+        inputJar = project(":fabric").tasks.named("jar").flatMap { it.archiveFile }
+    }
+    neoforge {
+        inputJar = project(":neoforge").tasks.named("jar").flatMap { it.archiveFile }
+    }
+}
+
+tasks.matching { it.name == "mergeJars" }.configureEach {
+    dependsOn(":fabric:jar", ":neoforge:jar")
+}

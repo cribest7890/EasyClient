@@ -1,0 +1,80 @@
+EasyClient third-party dependency notice | Minecraft 26.3
+
+Each loader entry gives the upstream version and its Modrinth version ID.
+Release metadata: https://api.modrinth.com/v2/version/<ID>. Source links
+apply to both loaders unless listed separately. A link marked "candidate"
+identifies relevant upstream source; its exact match to the jar is unverified.
+
+Keep the original copyright, license, attribution and NOTICE files with each
+jar, including notices for embedded libraries. The authors below and their
+contributors retain their rights. Where a license requires corresponding
+source, provide the source for the version distributed, including any changes
+and required build files. A candidate link does not establish that match.
+
+AppleSkin | squeek502 | Unlicense
+  Fabric 3.0.10+mc26.3 (PHjDtQay) - candidate:
+    https://github.com/squeek502/AppleSkin/tree/7c310595ef31470c4df60b71f39b44cfdccc5436
+  NeoForge 3.0.10+mc26.3 (6vok7cLb) - candidate:
+    https://github.com/squeek502/AppleSkin/tree/8872c5d34d7c632535d6a97416ca7b72a1821eef
+
+Chat Heads | dzwdz and Fourmisain | MPL-2.0
+  Fabric 1.3.3 (9O2ZSOkh); NeoForge 1.3.3 (2Wgzr1Bm)
+  https://github.com/dzwdz/chat_heads/tree/1.3.3-26.3
+
+Cloth Config | shedaniel | LGPL-3.0-only
+  Fabric 26.3.161+fabric (x10ElkQ0); NeoForge 26.3.161+neoforge (KWfYVFYi)
+  Candidate: https://github.com/shedaniel/ClothConfig/tree/dc5423f3e3e9009c2e6e3e0758a7919bc3de068e
+
+C2ME | ishland and RelativityMC contributors
+  Fabric 0.4.2-alpha.0.126+26.3 (uJXIGMNg)
+    https://github.com/RelativityMC/C2ME-fabric/tree/c3b1aaefbc0a2f1837000a05e12103b7d6c8a5ca
+    Modrinth lists LGPL-3.0-only. At this commit LICENSE.md applies that
+    license except to c2me-opts-accel-opencl/, whose separate license forbids
+    redistribution. The upstream main-jar build excludes that module.
+  NeoForge 0.4.2-alpha.0.110+26.3 (tsjMpKNj)
+    https://github.com/RelativityMC/C2ME-neoforge/tree/adeea376bbaede580433f8b021713bb012f6d4d7
+    Modrinth lists LGPL-3.0-only; the port repository's root LICENSE is MIT
+    (copyright 2021-2024 ishland). The port builds from patches and pinned
+    submodules. Its root LICENSE is not a blanket MIT grant for the jar.
+
+Continuity / Continuity NeoForged | LGPL-3.0-only
+  Fabric 3.0.1+26.3 (Jt2sCWTQ) | Pepper_Bell (PepperCode1) | candidate:
+    https://github.com/PepperCode1/Continuity/tree/fe34da420aa188c92a5d3e325b12742d56c88474
+  NeoForge 3.0.13+26.3 (6KKkPFl9) | aspctt's port of Continuity:
+    https://github.com/aspctt/continuity-neoforge/tree/3.0.13
+
+Entity Model Features (EMF) | Traben | LGPL-3.0-only
+  Fabric 3.3.16-fabric-26.3 (GVxY2L5M); NeoForge 3.3.16-neoforge-26.3 (tiQLeGtB)
+  https://github.com/Traben-0/Entity_Model_Features/tree/v3.3.16
+
+Entity Texture Features (ETF) | Traben | LGPL-3.0-only
+  Fabric 7.2.9-fabric-26.3 (vkh5x5qi); NeoForge 7.2.9-neoforge-26.3 (NOjH4DGY)
+  https://github.com/Traben-0/Entity_Texture_Features/tree/v7.2.9
+
+Fabric API | FabricMC contributors | Apache-2.0
+  Fabric 0.167.0+26.3 (lPHkrIVF)
+  https://github.com/FabricMC/fabric-api/tree/0.167.0+26.3
+
+Fabric Language Kotlin (FLK) | FabricMC contributors | Apache-2.0
+  Fabric 1.14.4+kotlin.2.5.0 (5gm6MHc3)
+  https://github.com/FabricMC/fabric-language-kotlin/tree/1.14.4+kotlin.2.5.0
+
+Kotlin for Forge | thedarkcolour | LGPL-2.1-only
+  NeoForge 6.5.0 (sGsRJU5e)
+  https://github.com/thedarkcolour/KotlinForForge/tree/1f8daf08e3ac3a8bef907f1338f4c35c01f2dc65
+
+ModernFix-mVUS | Coredex; original ModernFix by embeddedt | LGPL-3.0-only
+  Fabric 5.27.21-build.1 (ZZxMH54x) - matches publisher CI:
+    https://github.com/coredex-source/ModernFix---mVUS/tree/6098e7ae44fb9c7f484ae77d97570b212d5f2f4d
+  NeoForge 5.27.23+mc26.3 (Zhz94Fcg) - matches publisher CI:
+    https://github.com/coredex-source/ModernFix---mVUS/tree/b2e727e33a10d3bbeb6e58a81e205abebf2ecd4b
+
+Roughly Enough Items (REI) | shedaniel | MIT
+  Fabric 26.3.824+fabric (rKsAE6bX); NeoForge 26.3.824+neoforge (uwE0PJmc)
+  Release changelog commit: https://github.com/shedaniel/RoughlyEnoughItems/tree/b3bc5013d33f12bbea5737bba5fb76652e2b07d8
+
+YetAnotherConfigLib (YACL) | isXander | LGPL-3.0-or-later
+  Fabric 3.9.12+26.3-fabric (GAdyZJj9); NeoForge 3.9.12+26.3-neoforge (hdsUg9iF)
+  Source: https://github.com/isXander/YetAnotherConfigLib
+  Exact corresponding revision unverified: the release IDs specify 26.3,
+  but the accompanying 3.9.12 changelog lists 26.4 as its target.

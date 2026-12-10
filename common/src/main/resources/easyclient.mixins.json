@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.cribest7890.easyclient.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "io.cribest7890.easyclient.mixin.EasyClientMixinPlugin",
+  "mixins": [],
+  "client": [
+    "SlotLockGameplayMixin",
+    "SlotLockContainerMixin",
+    "SlotLockCreativeSlotAccess",
+    "AvatarRendererMixin",
+    "CameraMixin",
+    "ChatComponentMixin",
+    "HudMixin",
+    "KeyboardHandlerMixin",
+    "LightmapRenderStateExtractorMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

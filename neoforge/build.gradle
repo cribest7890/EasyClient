@@ -1,0 +1,129 @@
+import groovy.json.JsonOutput
+
+base {
+    archivesName = "${rootProject.archives_base_name}-neoforge"
+}
+
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+loom {
+    accessWidenerPath = project(":common").loom.accessWidenerPath
+}
+
+configurations {
+    common
+    easyclientJarJar
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+}
+
+// Store the release version, not an opaque Modrinth file ID, in JarJar metadata.
+def clientMods = [
+    'appleskin':['6vok7cLb','3.0.10+mc26.3'], 'chat-heads':['2Wgzr1Bm','1.3.3'],
+    'cloth-config':['KWfYVFYi','26.3.161'], 'c2me-neoforge':['tsjMpKNj','0.4.2-alpha.0.110+26.3'],
+    'continuity-neoforged':['6KKkPFl9','3.0.13+26.3'],
+    'modernfix-mvus':['Zhz94Fcg','5.27.23+mc26.3'],
+    'entity-model-features':['tiQLeGtB','3.3.16'], 'entitytexturefeatures':['NOjH4DGY','7.2.9'],
+    'kotlin-for-forge':['sGsRJU5e','6.5.0'], 'rei':['uwE0PJmc','26.3.824'], 'yacl':['hdsUg9iF','3.9.12']
+]
+
+dependencies {
+    neoForge "net.neoforged:neoforge:${rootProject.neoforge_version}"
+    api "dev.architectury:architectury-neoforge:${rootProject.architectury_api_version}"
+
+    easyclientJarJar("dev.architectury:architectury-neoforge:${rootProject.architectury_api_version}") { transitive = false }
+
+    if (rootProject.bundle_client_mods.toBoolean()) {
+        clientMods.each { slug, pin ->
+            def dep = "maven.modrinth:${slug}:${pin[0]}"
+            runtimeOnly(dep) { transitive = false }
+            easyclientJarJar(dep) { transitive = false }
+        }
+    }
+
+    if (rootProject.bundle_optimizations.toBoolean()) {
+        implementation "maven.modrinth:sodium:${rootProject.sodium_version}-neoforge"
+        implementation "maven.modrinth:lithium:${rootProject.lithium_version}-neoforge"
+        implementation "maven.modrinth:ferrite-core:${rootProject.ferritecore_version}-neoforge"
+
+        easyclientJarJar("maven.modrinth:sodium:${rootProject.sodium_version}-neoforge") { transitive = false }
+        easyclientJarJar("maven.modrinth:lithium:${rootProject.lithium_version}-neoforge") { transitive = false }
+        easyclientJarJar("maven.modrinth:ferrite-core:${rootProject.ferritecore_version}-neoforge") { transitive = false }
+    }
+
+    common(project(path: ":common")) { transitive = false }
+}
+
+def jarJarOutput = layout.buildDirectory.dir("generated/easyclientJarJar")
+
+def generateEasyClientJarJar = tasks.register("generateEasyClientJarJar") {
+    def configuration = configurations.easyclientJarJar
+    inputs.files(configuration)
+    inputs.property('clientModVersions', clientMods.toString())
+    outputs.dir(jarJarOutput)
+
+    doLast {
+        def outputRoot = jarJarOutput.get().asFile
+        delete(outputRoot)
+        def nestedDir = new File(outputRoot, "META-INF/jarjar")
+        nestedDir.mkdirs()
+
+        def entries = []
+        configuration.incoming.artifacts.artifacts.each { result ->
+            def component = result.id.componentIdentifier
+            if (!(component instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier)) {
+                return
+            }
+
+            def group = component.group
+            def artifact = component.module
+            def version = group == 'maven.modrinth' && clientMods.containsKey(artifact) ? clientMods[artifact][1] : component.version
+            def fileName = "${group}-${artifact}-${version}.jar".replaceAll("[^A-Za-z0-9._-]", "_")
+
+            copy {
+                from result.file
+                into nestedDir
+                rename { fileName }
+            }
+
+            entries.add([
+                    identifier: [group: group, artifact: artifact],
+                    version   : [range: "[${version},)", artifactVersion: version],
+                    path      : "META-INF/jarjar/${fileName}",
+                    isObfuscated: false
+            ])
+        }
+
+        def metadata = [jars: entries]
+        new File(nestedDir, "metadata.json").text = JsonOutput.prettyPrint(JsonOutput.toJson(metadata))
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    from(project(":common").sourceSets.main.resources) {
+        exclude "architectury.common.json"
+    }
+}
+
+jar {
+    manifest {
+        attributes("Implementation-Version": project.version)
+    }
+    from(project(":common").sourceSets.main.output)
+    from(generateEasyClientJarJar)
+    exclude "architectury.common.json"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    zip64 = true
+}
+
+sourcesJar {
+    afterEvaluate {
+        def commonSources = project(":common").sourcesJar
+        dependsOn commonSources
+        from(commonSources.archiveFile.map { zipTree(it) })
+    }
+}

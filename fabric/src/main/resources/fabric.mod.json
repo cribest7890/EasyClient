@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "easyclient",
+  "version": "${version}",
+  "name": "EasyClient",
+  "description": "A universal client-side utility mod with modules, HUD editing, profiles, custom capes, and an in-game OCS module editor.",
+  "authors": [
+    "cribest7890"
+  ],
+  "contact": {
+    "homepage": "https://github.com/cribest7890/EasyClient",
+    "sources": "https://github.com/cribest7890/EasyClient",
+    "issues": "https://github.com/cribest7890/EasyClient/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/easyclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "io.cribest7890.easyclient.fabric.EasyClientFabric"
+    ],
+    "client": [
+      "io.cribest7890.easyclient.fabric.EasyClientFabric"
+    ],
+    "modmenu": [
+      "io.cribest7890.easyclient.fabric.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "easyclient.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "easyclient-streamer.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "easyclient.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "architectury": ">=22.0.6",
+    "fabric-api": ">=0.167.0"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.1"
+  }
+}
